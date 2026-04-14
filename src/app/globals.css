@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #F7F8F5;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #F0F1ED;
+  --accent: #C1F135;
+  --accent-hover: #B0E020;
+  --text-primary: #0B1F33;
+  --text-secondary: #3D5168;
+  --text-muted: #8A9BAD;
+  --border: #E2E4DE;
+  --danger: #EF4444;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --on-accent: #0B1F33;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-input: var(--bg-input);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-headline);
+  --font-mono: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--bg-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+
+/* Pill-shaped buttons and inputs */
+button, [role="button"] {
+  border-radius: 9999px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  border-radius: 9999px;
+}
+
+textarea {
+  border-radius: 1.5rem;
+}
+
+/* Card-level roundedness */
+.rounded-xl {
+  border-radius: 1.25rem;
+}
+
+.rounded-2xl {
+  border-radius: 1.5rem;
+}
+
+.rounded-3xl {
+  border-radius: 2rem;
+}
+
+/* Light mode card shadows */
+.bg-bg-card {
+  box-shadow: 0 1px 3px rgba(11, 31, 51, 0.04), 0 1px 2px rgba(11, 31, 51, 0.02);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading, var(--font-sans, system-ui));
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
