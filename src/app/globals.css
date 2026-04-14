@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* ─── Light Mode (default) ─── */
 :root {
   --bg-primary: #F7F8F5;
   --bg-secondary: #FFFFFF;
@@ -7,6 +8,7 @@
   --bg-input: #F0F1ED;
   --accent: #C1F135;
   --accent-hover: #B0E020;
+  --accent-soft: rgba(193, 241, 53, 0.12);
   --text-primary: #0B1F33;
   --text-secondary: #3D5168;
   --text-muted: #8A9BAD;
@@ -15,6 +17,29 @@
   --success: #22C55E;
   --warning: #F59E0B;
   --on-accent: #0B1F33;
+  --card-shadow: 0 1px 3px rgba(11, 31, 51, 0.06), 0 1px 2px rgba(11, 31, 51, 0.03);
+  --overlay: rgba(247, 248, 245, 0.92);
+}
+
+/* ─── Dark Mode ─── */
+.dark {
+  --bg-primary: #0C0F1A;
+  --bg-secondary: #141829;
+  --bg-card: #1C2035;
+  --bg-input: #252940;
+  --accent: #C1F135;
+  --accent-hover: #D4FF5C;
+  --accent-soft: rgba(193, 241, 53, 0.10);
+  --text-primary: #F1F2EE;
+  --text-secondary: #9CA3AF;
+  --text-muted: #5C6370;
+  --border: #272B3D;
+  --danger: #F87171;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --on-accent: #0B1F33;
+  --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --overlay: rgba(12, 15, 26, 0.94);
 }
 
 @theme inline {
@@ -24,6 +49,7 @@
   --color-bg-input: var(--bg-input);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
@@ -37,6 +63,7 @@
   --font-mono: var(--font-body);
 }
 
+/* ─── Base ─── */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border) var(--bg-primary);
@@ -46,45 +73,38 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-}
-
-/* Pill-shaped buttons and inputs */
-button, [role="button"] {
-  border-radius: 9999px;
-}
-
-input:not([type="checkbox"]):not([type="radio"]),
-textarea,
-select {
-  border-radius: 9999px;
-}
-
-textarea {
-  border-radius: 1.5rem;
-}
-
-/* Card-level roundedness */
-.rounded-xl {
-  border-radius: 1.25rem;
-}
-
-.rounded-2xl {
-  border-radius: 1.5rem;
-}
-
-.rounded-3xl {
-  border-radius: 2rem;
-}
-
-/* Light mode card shadows */
-.bg-bg-card {
-  box-shadow: 0 1px 3px rgba(11, 31, 51, 0.04), 0 1px 2px rgba(11, 31, 51, 0.02);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3 {
   font-family: var(--font-heading, var(--font-sans, system-ui));
 }
 
+/* ─── Pill-shaped interactive elements ─── */
+button, [role="button"] {
+  border-radius: 9999px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  border-radius: 9999px;
+}
+
+textarea {
+  border-radius: 1.25rem;
+}
+
+/* ─── Card roundedness + shadow ─── */
+.rounded-xl { border-radius: 1.25rem; }
+.rounded-2xl { border-radius: 1.5rem; }
+.rounded-3xl { border-radius: 2rem; }
+
+.bg-bg-card {
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* ─── Inputs ─── */
 input::placeholder,
 textarea::placeholder {
   color: var(--text-muted);
@@ -95,4 +115,9 @@ textarea:focus,
 select:focus {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
+}
+
+/* ─── Smooth theme transition on key elements ─── */
+nav, footer, .bg-bg-secondary, .bg-bg-primary, .bg-bg-input, .border-border {
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }

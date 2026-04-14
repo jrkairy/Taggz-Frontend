@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Epilogue, Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
+import ThemeProvider from "@/components/ThemeProvider";
 
 const epilogue = Epilogue({
   variable: "--font-headline",
@@ -16,9 +17,18 @@ const beVietnam = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Taggz - Discover & Create Events",
-  description: "Discover, create, and manage events with Taggz. Your all-in-one event photo platform.",
+  title: "Taggz - AI-Powered Event Photos",
+  description: "Host events, upload photos, and let AI face recognition match every attendee to their pictures instantly.",
 };
+
+const themeScript = `
+  (function() {
+    var t = localStorage.getItem('taggz-theme');
+    if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+`;
 
 export default function RootLayout({
   children,
@@ -26,9 +36,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${epilogue.variable} ${beVietnam.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${epilogue.variable} ${beVietnam.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col bg-bg-primary text-text-primary">
-        {children}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
         <Toaster
           position="top-center"
           toastOptions={{
